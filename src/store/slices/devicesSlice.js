@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { initialDevices } from '../../data/mockData';
-import { addActivityLog } from './notificationsSlice';
+import { addActivityLog } from './activityLogsSlice';
+import { addNotification } from './notificationsSlice';
 import toast from 'react-hot-toast';
 
 const initialState = {
@@ -13,7 +14,7 @@ const devicesSlice = createSlice({
   reducers: {
     addDevice: (state, action) => {
       const { name, type, room, roomId, energyConsumption, dailyUsageHours, image } = action.payload;
-      
+
       // Default settings based on device type
       let settings = {};
       if (type === 'bulb') {
@@ -88,7 +89,7 @@ const devicesSlice = createSlice({
         image: image || undefined,
         settings
       };
-      
+
       state.devices.push(newDevice);
     },
     editDevice: (state, action) => {
@@ -113,7 +114,7 @@ const devicesSlice = createSlice({
       const device = state.devices.find(d => d.id === deviceId);
       if (device) {
         device.status = !device.status;
-        
+
         // Custom side effects when toggling status
         if (device.type === 'robot_supurge') {
           device.settings.cleaningStatus = device.status ? 'cleaning' : 'idle';
@@ -143,7 +144,7 @@ const devicesSlice = createSlice({
             device.settings.timerEnded = true;
           }
         }
-        
+
         // 2. Coffee Machine (Kahve Makinesi)
         if (device.type === 'kahve_makinesi' && device.status) {
           if (device.settings.progress === undefined) {
@@ -209,11 +210,11 @@ const devicesSlice = createSlice({
   }
 });
 
-export const { 
-  addDevice, 
-  editDevice, 
-  deleteDevice, 
-  toggleDeviceStatus, 
+export const {
+  addDevice,
+  editDevice,
+  deleteDevice,
+  toggleDeviceStatus,
   updateDeviceSettings,
   tickOvenTimers,
   clearOvenTimerEndFlag
@@ -235,7 +236,7 @@ export const toggleDevice = (deviceId) => (dispatch, getState) => {
     const plug = devices.find(d => d.id === 'dev-11');
     if (plug && !plug.status) {
       toast.error('Kahve makinesini çalıştırmak için önce akıllı fişi açmalısınız.');
-      
+
       const logMessage = 'Akıllı Kahve Makinesi çalıştırılamadı: Bağlı olan akıllı fiş kapalı.';
       dispatch(addActivityLog({
         userName: user ? user.name : 'Sistem',
@@ -270,7 +271,7 @@ export const toggleDevice = (deviceId) => (dispatch, getState) => {
     const coffeeMachine = devices.find(d => d.id === 'dev-17');
     if (coffeeMachine && coffeeMachine.status) {
       dispatch(toggleDeviceStatus('dev-17'));
-      
+
       const cascadeText = `${coffeeMachine.name} otomatik olarak kapatıldı (Bağlı olduğu akıllı fiş kapatıldığı için).`;
       dispatch(addActivityLog({
         userName: 'Sistem',

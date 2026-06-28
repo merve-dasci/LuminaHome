@@ -30,7 +30,7 @@ LuminaHome, modern ve premium bir akıllı ev otomasyon sistemi web uygulamasıd
 * **React:** Arayüz bileşenlerinin oluşturulması.
 * **JSX:** React bileşenlerinin şablon yapısı.
 * **Redux Toolkit:** Merkezi durum yönetimi (State Management).
-* **Redux Thunk:** Asenkron durum geçişleri ve zamanlayıcı simülasyonları.
+* **Redux Thunk:** Cihaz açma/kapama işlemleri, cihazlar arasındaki bağımlılık kontrolleri (örneğin akıllı fiş–kahve makinesi ilişkisi), zamanlayıcı simülasyonları ve özel iş akışlarının yönetiminde kullanılmıştır.
 * **React Router:** Sayfa yönlendirmeleri ve dinamik rota yönetimi.
 * **TailwindCSS:** Arayüz stilleri ve premium görsel tasarım.
 * **React Hot Toast:** Kullanıcı geribildirim bildirimleri.
@@ -138,7 +138,7 @@ Uygulamada farklı yetki seviyelerini test etmek için aşağıdaki mock kullan�
 Uygulama iki farklı tema modu ile çalışır:
 * **Manuel Geçiş:** Kullanıcı üst menüdeki tema butonu ile dilediği an temayı değiştirebilir.
 * **Otomatik Geçiş:** Otomatik tema modu aktif edildiğinde sistem saatine göre (07:00 - 18:59 arası Açık Renk, 19:00 - 06:59 arası Koyu Renk) otomatik olarak geçiş yapılır.
-Tercihler tarayıcının LocalStorage'ında saklanır.
+Oturum ve tema tercihleri tarayıcının LocalStorage'ında saklanır.
 
 ## Responsive Tasarım
 Uygulama mobil, tablet, laptop ve masaüstü ekran boyutları ile tam uyumludur. Mobil cihazlarda sol menü otomatik olarak açılır-kapanır çekmece (drawer/hamburger) yapısına dönüşerek taşmaları önler.

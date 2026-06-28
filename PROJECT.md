@@ -15,7 +15,7 @@ Proje, tamamen istemci taraflı çalışan modern bir web uygulaması mimarisine
 * **TailwindCSS:** Modern, responsive ve dark/light tema destekli görsel tasarımın yönetilmesi.
 * **Mock Data:** Proje verileri backend olmaksızın `src/data/mockData.js` dosyasındaki yapılar üzerinden yönetilmektedir.
 * **State Yönetimi:** Redux Store üzerinde tutulan durum bilgileri, yerel depolama (LocalStorage) entegrasyonu ile oturumlar arası korunur.
-* **Bileşen Yapısı:** Tek sorumluluk ilkesine (Single Responsibility Principle) uygun, yeniden kullanılabilir sunum ve konteyner bileşenleri.
+* **Bileşen Yapısı:** Bileşenler sayfa ve görev bazlı klasörlenmiştir.
 
 ---
 
@@ -53,11 +53,11 @@ Uygulamanın durumu aşağıdaki slices (dilimler) aracılığıyla yönetilmekt
 * **devicesSlice:** Tüm cihazların durum bilgileri, detaylı ayarları ve zamanlayıcı takipleri.
 * **energySlice:** Elektrik birim fiyatı (kWh) ve enerji hedef değerleri.
 * **securitySlice:** Ev güvenlik modu, alarm sistemlerinin aktiflik durumu ve panik durumları.
-* **notificationsSlice:** Sistem bildirimleri ve aktivite günlükleri kayıt havuzu.
+* **notificationsSlice:** Sistem bildirimleri ve kullanıcıya gösterilen bildirim geçmişi.
 * **familySlice:** Aile üyeleri listesi, rolleri ve izin matrisleri.
 * **scenesSlice:** Senaryoların aktiflik durumları ve tetiklenme eylemleri.
 * **automationsSlice:** Tanımlı otomasyon kuralları ve durumları.
-* **activityLogsSlice:** Bildirim dilimi ile senkronize çalışan işlem günlükleri eylemleri.
+* **activityLogsSlice:** Dashboard ve aktivite günlükleri alanında gösterilen işlem kayıtlarını yönetir.
 
 ---
 
